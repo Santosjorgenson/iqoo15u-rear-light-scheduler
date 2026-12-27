@@ -92,7 +92,7 @@ pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
 
 - 通知栏里那条 **「气氛光效已开启」别点「本次不再提醒」**（放着不管或折叠就行），半夜后台关灯要靠它的关闭按钮；万一不小心点了，进控制台手动关一次再开就会重新出来。
 - 其他 iQOO / vivo 机型如果冷启动控制台慢一点导致偶尔没亮，在 [在线生成器](https://santosjorgenson.github.io/iqoo15u-rear-light-scheduler/) 里选 **1.3 秒** 版本就行。
-- 不想要了直接卸载 Automate（或跑一次 `scripts/rollback.ps1` 撤销权限），不留残留、不影响 OTA。
+- 不想要了直接卸载 Automate（或跑一次 `scripts/rollback.ps1` 撤销权限），不修改系统分区，不留残留。
 
 ## License
 

@@ -44,7 +44,7 @@
 
   <!-- Zone Frames -->
   <rect class="panel-err" x="26" y="160" width="234" height="225" rx="12"/>
-  <text class="sec" x="40" y="182" fill="#fca5a5">异常自愈环（永不停机）</text>
+  <text class="sec" x="40" y="182" fill="#fca5a5">异常自动重试环</text>
 
   <rect class="panel-off" x="556" y="84" width="338" height="296" rx="12"/>
   <text class="sec" x="572" y="106" fill="#6ee7b7">00:00 关灯分支（锁屏黑屏 · 7ms 真断电）</text>
