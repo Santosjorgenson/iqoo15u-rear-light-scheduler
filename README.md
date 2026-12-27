@@ -54,7 +54,7 @@ pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
 2. **应用信息 → Automate → 电量 → 后台耗电管理**：选 **允许后台高耗电**。
 3. **多任务界面**：找到 Automate 卡片，点顶部下拉箭头 **加锁（🔒）**，防止一键清理把通知监听和无障碍杀掉。
 
-最后回到 Automate 点进流程，确认下方 Privileges 全勾，点 **`START`** 变成 **`STOP (1)`** 就可以不管了。
+最后回到 Automate 点进流程，确认下方 Privileges 全勾，点 **`START`** 变成 **`STOP (1)`** 就可以不管了（流程会从下一个到达的开关时间点开始触发）。
 
 ---
 

@@ -518,8 +518,17 @@ adb shell cmd notification allow_dnd com.llamalab.automate</pre>
     }
 
     function updateUI() {
-      const offStr = offInput.value || "00:00";
-      const onStr = onInput.value || "08:00";
+      const offStr = offInput.value;
+      const onStr = onInput.value;
+
+      if (!offStr || !onStr) {
+        presetButtons.forEach(btn => btn.classList.remove("active"));
+        errorEl.textContent = "请先完整选择关灯时间和开灯时间。";
+        errorEl.style.display = "block";
+        downloadBtn.disabled = true;
+        return;
+      }
+
       const offSec = parseHHMM(offStr);
       const onSec = parseHHMM(onStr);
       const durSec = (onSec - offSec + 86400) % 86400;
@@ -576,8 +585,9 @@ adb shell cmd notification allow_dnd com.llamalab.automate</pre>
     onInput.addEventListener("input", updateUI);
 
     downloadBtn.addEventListener("click", () => {
-      const offStr = offInput.value || "00:00";
-      const onStr = onInput.value || "08:00";
+      const offStr = offInput.value;
+      const onStr = onInput.value;
+      if (!offStr || !onStr) return;
       const offSec = parseHHMM(offStr);
       const onSec = parseHHMM(onStr);
       const durSec = (onSec - offSec + 86400) % 86400;
