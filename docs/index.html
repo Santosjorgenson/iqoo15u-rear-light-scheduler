@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iQOO 15 Ultra 背面氛围灯定时生成器</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #131724;
+      --card-2: #191f30;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef1f8;
+      --muted: #9aa3b8;
+      --accent: #a855f7;
+      --accent-2: #6366f1;
+      --glow: rgba(168, 85, 247, 0.35);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(680px 340px at 50% -80px, rgba(168, 85, 247, 0.22), transparent 70%),
+        radial-gradient(520px 300px at 85% 15%, rgba(99, 102, 241, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 28px 16px 56px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4.5vw, 34px);
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    .chip.active {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: var(--accent);
+      color: #f3e8ff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+
+    .field {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input[type="time"],
+    .field input[type="number"] {
+      width: 100%;
+      background: #0f1320;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    }
+
+    .timeline-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .timeline-head strong { color: var(--text); }
+
+    .bar {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9333ea, #6366f1);
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.35);
+    }
+
+    .bar-off {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #1f2433;
+      border-left: 1px solid rgba(255,255,255,0.22);
+      border-right: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .speed-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .speed-row { grid-template-columns: 1fr; }
+    }
+
+    .speed-opt {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .speed-opt:hover { border-color: rgba(168, 85, 247, 0.45); }
+    .speed-opt.active {
+      border-color: var(--accent);
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .speed-opt .t { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .speed-opt .d { font-size: 12px; color: var(--muted); }
+
+    .summary {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #e9d5ff;
+    }
+
+    .error-msg {
+      display: none;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 28px var(--glow);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .note-small {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #d6dbea;
+    }
+
+    .steps li { margin-bottom: 8px; }
+    .steps strong { color: #fff; }
+
+    .cmd-box {
+      position: relative;
+      background: #0a0d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 10px;
+    }
+
+    .btn-copy {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { border-color: var(--accent); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    footer a {
+      color: #c084fc;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge"><span class="dot"></span>iQOO 15 Ultra · OriginOS 7 · 免 Root</div>
+      <h1>背面氛围灯定时 `.flo` 生成器</h1>
+      <p class="sub">选好每天的关灯和开灯时间，一键生成专属 Automate 流程文件，导入即用、不用手算秒数</p>
+    </header>
+
+    <section class="card">
+      <div class="card-title">
+        <span>⏰ 1. 选择开关时间</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:400;">纯本地生成，不上传任何数据</span>
+      </div>
+
+      <div class="presets" id="presets">
+        <button class="chip active" data-off="00:00" data-on="08:00">00:00 关 → 08:00 开（默认）</button>
+        <button class="chip" data-off="23:00" data-on="07:00">23:00 关 → 07:00 开</button>
+        <button class="chip" data-off="23:30" data-on="08:00">23:30 关 → 08:00 开</button>
+        <button class="chip" data-off="01:00" data-on="09:00">01:00 关 → 09:00 开</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="offTime"><span>🌙 每天关灯时间</span><span>纯后台黑屏秒灭</span></label>
+          <input type="time" id="offTime" value="00:00" />
+        </div>
+        <div class="field">
+          <label for="onTime"><span>☀️ 每天开灯时间</span><span>醒后首次解锁快闪亮</span></label>
+          <input type="time" id="onTime" value="08:00" />
+        </div>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <span>24 小时亮/灭预览（紫色=亮灯，深灰=熄灯）</span>
+          <strong id="durText">每天熄灯 8 小时，亮灯 16 小时</strong>
+        </div>
+        <div class="bar" id="bar"></div>
+        <div class="ticks">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:6px;">
+        <span>⚡ 2. 早晨开灯快闪速度</span>
+      </div>
+      <div class="speed-row">
+        <button class="speed-opt active" id="speedFast" type="button" data-d1="0.45" data-d2="0.25">
+          <div class="t">极速 0.7 秒（iQOO 15U 推荐）</div>
+          <div class="d">拉起控制台等 450ms → 写开关 → 等 250ms 自动返回</div>
+        </button>
+        <button class="speed-opt" id="speedSafe" type="button" data-d1="0.8" data-d2="0.5">
+          <div class="t">稳妥 1.3 秒（旧机型 / 后台重载）</div>
+          <div class="d">拉起控制台等 800ms → 写开关 → 等 500ms 自动返回</div>
+        </button>
+      </div>
+
+      <div class="summary" id="summary"></div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button class="btn-primary" id="downloadBtn" type="button">
+        ⬇️ 生成并下载专属 .flo 流程文件
+      </button>
+      <div class="note-small" id="fileHint">将保存为：RearLight_0000_0800.flo（483 字节，内置异常自愈 + 时间二次校验）</div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>📱 3. 导入手机后 3 分钟配好</span>
+        <button class="btn-copy" id="copyAdbBtn" type="button">复制 Windows 一键授权命令</button>
+      </div>
+      <ol class="steps">
+        <li>安装 <strong>Automate (LlamaLab)</strong>，导入刚才下载的 <code>.flo</code> 文件。</li>
+        <li>进 Automate <code>≡ → Settings</code>：勾选 <strong>Run on system startup</strong>，把 <strong>Timing accuracy workaround</strong> 设为 <strong>Alarm clock</strong>。</li>
+        <li>手机开 USB 调试连电脑，跑一次仓库里的 <code>scripts/grant_permissions.ps1</code>（或直接复制下面命令在终端执行），跑完即可拔线关调试。</li>
+        <li>在 OriginOS 里给 Automate 开 <strong>自启动 / 悬浮窗 / 锁屏显示 / 后台弹出界面</strong>、电池设 <strong>允许后台高耗电</strong>，并在 <strong>多任务卡片加锁（🔒）</strong> 防一键清理。</li>
+        <li>点进流程确认 Privileges 全勾，点 <strong>START</strong> 变成 <code>STOP (1)</code> 即完工！</li>
+      </ol>
+      <div class="cmd-box" id="adbCmd">adb shell pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set com.llamalab.automate SYSTEM_ALERT_WINDOW allow
+adb shell appops set com.llamalab.automate SCHEDULE_EXACT_ALARM allow
+adb shell appops set com.llamalab.automate RUN_ANY_IN_BACKGROUND allow
+adb shell appops set com.llamalab.automate WAKE_LOCK allow
+adb shell dumpsys deviceidle whitelist +com.llamalab.automate
+adb shell cmd notification allow_listener com.llamalab.automate/com.llamalab.automate.AutomateNotificationListenerService
+adb shell cmd notification allow_listener com.llamalab.automate/com.llamalab.automate.AutomateNotificationListenerServiceKitKat
+adb shell cmd notification allow_dnd com.llamalab.automate</div>
+    </section>
+
+    <footer>
+      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler" target="_blank" rel="noopener">GitHub 仓库主页 &amp; 完整流程图审查</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler/releases/latest" target="_blank" rel="noopener">Releases 附件下载</a>
+    </footer>
+  </div>
+
+  <script>
+    // Original verified 483-byte RearLight_00_08.flo binary (13 blocks, Failure catch + Time guard)
+    const BASE_FLO_B64 =
+      "TEFGbABzKA/gEAIAAN4TJAlA4hEEDxQAtBAWBCbSDw4QMqwQEBxe3hEIBkKsEBIAWpoTFA8IBQUgAMoBQXAAABAAAAAAAAAAAAAAACACANABP9AAAAAAAADKAT/wAAAAAAAA1AEudml2b19yZWFyX2F0bW9zcGhlcmVfbGlnaHRfZWZmZWN0X3RvZ2dsZV9zdGF0ZdQBATEXANABP9zMzMzMzM3UARRjb20udml2by52aXZvY29uc29sZdQBIWNvbS52aXZvLnZpdm9jb25zb2xlLk1haW5BY3Rpdml0eQAAAAAAAAAAtBAMFiYJJwATIATQAT/wAAAAAAAAAADQAQAAAAAAAAAA0AFA3CAAAAAAAAAAAACsECYJTAMXANABQC4AAAAAAAAAAAAAAAAAAAAABQ3+DwoQGgUAANQBFGNvbS52aXZvLk1PT0RfNjBBX0NI0AFA6keAAAAAAAAAAAAnCQsPEQfOEhgiDjXMAQNuaWTKAUGwAAABAAAAANASGhYCOzUT1AEHYW5kcm9pZNQBGWxpZ2h0X2F0b21vc3BoZXJlX2NoYW5uZWwAAAAAAAAAAAAAAAAAAAAAPQADMeIRKAU0QQcTAAAA0AEAAAAAAAAAANABQNwgAAAAAAAAAAAA";
+
+    // Verified big-endian IEEE-754 float64 offsets (each preceded by tag 0xD0 0x01)
+    const OFFSETS = {
+      delay2: 0x0051, // Block #9: delay after toggle=1 before Interact Back (default 0.25s)
+      delay1: 0x009C, // Block #8: delay after starting vivoConsole (default 0.45s)
+      tw1Tod: 0x0100, // Block #2: Time window? Time of day (seconds from 00:00)
+      tw1Dur: 0x010A, // Block #2: Time window? Duration (seconds)
+      tw2Tod: 0x01CD, // Block #20: Is in time window? Time of day (seconds from 00:00)
+      tw2Dur: 0x01D7  // Block #20: Is in time window? Duration (seconds)
+    };
+
+    let delay1 = 0.45;
+    let delay2 = 0.25;
+
+    const offInput = document.getElementById("offTime");
+    const onInput = document.getElementById("onTime");
+    const barEl = document.getElementById("bar");
+    const durTextEl = document.getElementById("durText");
+    const summaryEl = document.getElementById("summary");
+    const errorEl = document.getElementById("errorMsg");
+    const fileHintEl = document.getElementById("fileHint");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const presetButtons = Array.from(document.querySelectorAll(".chip"));
+    const speedButtons = Array.from(document.querySelectorAll(".speed-opt"));
+
+    function parseHHMM(str) {
+      const [h, m] = (str || "00:00").split(":").map(Number);
+      return (h * 3600) + (m * 60);
+    }
+
+    function fmtDur(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      if (h > 0 && m > 0) return `${h} 小时 ${m} 分钟`;
+      if (h > 0) return `${h} 小时`;
+      return `${m} 分钟`;
+    }
+
+    function base64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function buildFloBytes(todSec, durSec, d1, d2) {
+      const bytes = base64ToBytes(BASE_FLO_B64);
+      const view = new DataView(bytes.buffer);
+      for (const off of Object.values(OFFSETS)) {
+        if (bytes[off - 2] !== 0xD0 || bytes[off - 1] !== 0x01) {
+          throw new Error("模板字节校验失败，请刷新页面重试。");
+        }
+      }
+      view.setFloat64(OFFSETS.tw1Tod, todSec, false);
+      view.setFloat64(OFFSETS.tw1Dur, durSec, false);
+      view.setFloat64(OFFSETS.tw2Tod, todSec, false);
+      view.setFloat64(OFFSETS.tw2Dur, durSec, false);
+      view.setFloat64(OFFSETS.delay1, d1, false);
+      view.setFloat64(OFFSETS.delay2, d2, false);
+      return bytes;
+    }
+
+    function renderBar(offSec, durSec) {
+      barEl.innerHTML = "";
+      const startPct = (offSec / 86400) * 100;
+      const lenPct = (durSec / 86400) * 100;
+
+      const addSeg = (left, width) => {
+        const div = document.createElement("div");
+        div.className = "bar-off";
+        div.style.left = left + "%";
+        div.style.width = width + "%";
+        barEl.appendChild(div);
+      };
+
+      if (startPct + lenPct <= 100) {
+        addSeg(startPct, lenPct);
+      } else {
+        addSeg(startPct, 100 - startPct);
+        addSeg(0, (startPct + lenPct) - 100);
+      }
+    }
+
+    function updateUI() {
+      const offStr = offInput.value || "00:00";
+      const onStr = onInput.value || "08:00";
+      const offSec = parseHHMM(offStr);
+      const onSec = parseHHMM(onStr);
+      const durSec = (onSec - offSec + 86400) % 86400;
+
+      presetButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.off === offStr && btn.dataset.on === onStr);
+      });
+
+      if (durSec === 0) {
+        errorEl.textContent = "关灯时间和开灯时间不能完全相同，请至少间隔 1 分钟。";
+        errorEl.style.display = "block";
+        downloadBtn.disabled = true;
+        return;
+      }
+
+      errorEl.style.display = "none";
+      downloadBtn.disabled = false;
+
+      const onDurSec = 86400 - durSec;
+      durTextEl.textContent = `每天熄灯 ${fmtDur(durSec)}，亮灯 ${fmtDur(onDurSec)}`;
+      renderBar(offSec, durSec);
+
+      const totalFlash = (delay1 + delay2).toFixed(2).replace(/0$/, "");
+      summaryEl.innerHTML =
+        `将在每天 <code>${offStr}</code> 纯后台黑屏灭灯（持续 <code>${fmtDur(durSec)}</code>），` +
+        `在每天 <code>${onStr}</code>（或醒后首次解锁）快闪 <code>${totalFlash}s</code> 控制台点亮物理灯与呼吸跑马灯。<br>` +
+        `<span style="color:var(--muted);font-size:12.5px;">写入参数：Time of day = ${offSec}s · Duration = ${durSec}s · Delay = ${Math.round(delay1*1000)}ms + ${Math.round(delay2*1000)}ms</span>`;
+
+      const fname = `RearLight_${offStr.replace(":", "")}_${onStr.replace(":", "")}.flo`;
+      fileHintEl.textContent = `将保存为：${fname}（483 字节，内置 Failure catch 自愈 + 实时时间二次校验）`;
+    }
+
+    presetButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        offInput.value = btn.dataset.off;
+        onInput.value = btn.dataset.on;
+        updateUI();
+      });
+    });
+
+    speedButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        speedButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        delay1 = parseFloat(btn.dataset.d1);
+        delay2 = parseFloat(btn.dataset.d2);
+        updateUI();
+      });
+    });
+
+    offInput.addEventListener("input", updateUI);
+    onInput.addEventListener("input", updateUI);
+
+    downloadBtn.addEventListener("click", () => {
+      const offStr = offInput.value || "00:00";
+      const onStr = onInput.value || "08:00";
+      const offSec = parseHHMM(offStr);
+      const onSec = parseHHMM(onStr);
+      const durSec = (onSec - offSec + 86400) % 86400;
+      if (durSec === 0) return;
+
+      const bytes = buildFloBytes(offSec, durSec, delay1, delay2);
+      const blob = new Blob([bytes], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RearLight_${offStr.replace(":", "")}_${onStr.replace(":", "")}.flo`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("copyAdbBtn").addEventListener("click", async (e) => {
+      const text = document.getElementById("adbCmd").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        e.target.textContent = "已复制 ✓";
+        setTimeout(() => { e.target.textContent = "复制 Windows 一键授权命令"; }, 1800);
+      } catch {
+        e.target.textContent = "请手动选中复制";
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
