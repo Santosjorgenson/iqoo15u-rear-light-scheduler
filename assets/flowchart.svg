@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 760" width="920" height="760">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#272c3a"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f9cf9"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <style>
+      .bg { fill: #0d1017; }
+      .panel-off { fill: rgba(52, 211, 153, 0.04); stroke: rgba(52, 211, 153, 0.22); stroke-dasharray: 5 5; }
+      .panel-on  { fill: rgba(168, 85, 247, 0.05); stroke: rgba(168, 85, 247, 0.26); stroke-dasharray: 5 5; }
+      .panel-err { fill: rgba(248, 113, 113, 0.04); stroke: rgba(248, 113, 113, 0.24); stroke-dasharray: 5 5; }
+      .box { fill: #181d29; stroke: #2c3549; stroke-width: 1.4; rx: 10; filter: url(#shadow); }
+      .box-accent { fill: #1b1f33; stroke: #6366f1; stroke-width: 1.6; rx: 10; filter: url(#shadow); }
+      .num { font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .title { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #f1f5f9; }
+      .sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", monospace; fill: #94a3b8; }
+      .sec { font: 600 11.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .pin { font: 700 9px ui-monospace, SFMono-Regular, sans-serif; fill: #0d1017; text-anchor: middle; dominant-baseline: central; }
+      .wire-b { fill: none; stroke: #4f9cf9; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      .wire-g { fill: none; stroke: #34d399; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      .wire-r { fill: none; stroke: #f87171; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      .lbl { font: 600 10.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect class="bg" width="920" height="760" rx="16"/>
+  <rect fill="url(#dots)" width="920" height="760" rx="16"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">RearLight_00_08.flo 完整流程结构（15 个块 · 无联网 · 纯本地动作）</text>
+  <text x="32" y="58" font-family="ui-monospace, PingFang SC, sans-serif" font-size="11.5" fill="#64748b">蓝线 = 顺序流转   ·   绿线 = 条件成立 (YES)   ·   红线 = 条件不成立 / 异常捕获 (NO / FAIL)</text>
+
+  <!-- Zone Frames -->
+  <rect class="panel-err" x="26" y="160" width="234" height="225" rx="12"/>
+  <text class="sec" x="40" y="182" fill="#fca5a5">异常自愈环（永不停机）</text>
+
+  <rect class="panel-off" x="556" y="84" width="338" height="296" rx="12"/>
+  <text class="sec" x="572" y="106" fill="#6ee7b7">00:00 关灯分支（锁屏黑屏 · 7ms 真断电）</text>
+
+  <rect class="panel-on" x="284" y="406" width="610" height="328" rx="12"/>
+  <text class="sec" x="300" y="428" fill="#d8b4fe">08:00 开灯分支（醒后首次解锁 · 0.7s 快闪亮灯）</text>
+
+  <!-- ============ WIRES (drawn behind blocks) ============ -->
+  <!-- #1 GO -> #18 IN -->
+  <path class="wire-b" d="M 380 144 L 380 172 L 143 172 L 143 196" marker-end="url(#arr-b)"/>
+  <!-- #18 OK -> #2 IN -->
+  <path class="wire-b" d="M 143 262 L 143 278 L 274 278 L 274 214 L 380 214 L 380 232" marker-end="url(#arr-b)"/>
+  <!-- #18 FAIL -> #19 IN -->
+  <path class="wire-r" d="M 225 229 L 244 229 L 244 334 L 225 334" marker-end="url(#arr-r)"/>
+  <!-- #19 OK -> #18 IN -->
+  <path class="wire-b" d="M 61 334 L 42 334 L 42 229 L 58 229" marker-end="url(#arr-b)"/>
+
+  <!-- #2 YES -> #20 IN -->
+  <path class="wire-g" d="M 476 268 L 516 268 L 516 154 L 574 154" marker-end="url(#arr-g)"/>
+  <!-- #2 NO -> #11 IN -->
+  <path class="wire-r" d="M 380 304 L 380 446" marker-end="url(#arr-r)"/>
+
+  <!-- #20 YES -> #13 IN -->
+  <path class="wire-g" d="M 660 186 L 660 206" marker-end="url(#arr-g)"/>
+  <!-- #20 NO (stale daytime event) -> #11 IN -->
+  <path class="wire-r" d="M 578 170 L 534 170 L 534 400 L 402 400 L 402 446" marker-end="url(#arr-r)"/>
+  <text class="lbl" x="504" y="393" fill="#fca5a5">过期事件转开灯</text>
+
+  <!-- #13 YES -> #12 IN -->
+  <path class="wire-g" d="M 744 240 L 762 240 L 762 240 L 766 240" marker-end="url(#arr-g)"/>
+  <!-- #13 NO -> #5 IN -->
+  <path class="wire-r" d="M 660 272 L 660 304" marker-end="url(#arr-r)"/>
+  <!-- #12 OK -> #5 IN -->
+  <path class="wire-b" d="M 822 272 L 822 336 L 750 336" marker-end="url(#arr-b)"/>
+  <!-- #5 OK -> Loop back to #2 IN -->
+  <path class="wire-b" d="M 576 336 L 456 336 L 456 218 L 396 218 L 396 232" marker-end="url(#arr-b)"/>
+
+  <!-- #11 YES -> #7 IN -->
+  <path class="wire-g" d="M 380 512 L 380 546" marker-end="url(#arr-g)"/>
+  <!-- #11 NO -> #6 IN -->
+  <path class="wire-r" d="M 464 480 L 516 480" marker-end="url(#arr-r)"/>
+  <!-- #6 YES -> #7 IN -->
+  <path class="wire-g" d="M 604 512 L 604 532 L 404 532 L 404 546" marker-end="url(#arr-g)"/>
+  <!-- #6 NO -> self wait -->
+  <path class="wire-r" d="M 692 480 L 716 480 L 716 458 L 692 458" marker-end="url(#arr-r)"/>
+
+  <!-- #7 -> #8 -> #4 -> #9 -> #10 -->
+  <path class="wire-b" d="M 468 580 L 516 580" marker-end="url(#arr-b)"/>
+  <path class="wire-b" d="M 686 580 L 722 580" marker-end="url(#arr-b)"/>
+  <path class="wire-b" d="M 800 612 L 800 644" marker-end="url(#arr-b)"/>
+  <path class="wire-b" d="M 722 678 L 620 678" marker-end="url(#arr-b)"/>
+
+  <!-- #10 YES/NO -> Loop back to #2 IN (left outer bus) -->
+  <path class="wire-g" d="M 442 678 L 296 678 L 296 368 L 340 368 L 340 268 L 292 268 L 292 204 L 364 204 L 364 232" marker-end="url(#arr-b)"/>
+  <text class="lbl" x="302" y="668" fill="#93c5fd">循环回到 #2 等待下次定时</text>
+
+  <!-- ============ BLOCKS ============ -->
+  <!-- #1 Flow beginning -->
+  <g transform="translate(296, 86)">
+    <rect class="box-accent" width="168" height="58"/>
+    <text class="num" x="10" y="16">#1</text>
+    <text class="title" x="84" y="29" text-anchor="middle">Flow beginning</text>
+    <text class="sub" x="84" y="46" text-anchor="middle">流程起点</text>
+    <circle cx="84" cy="58" r="9" fill="#4f9cf9"/><text class="pin" x="84" y="58">GO</text>
+  </g>
+
+  <!-- #18 Catch failure -->
+  <g transform="translate(61, 198)">
+    <rect class="box" width="164" height="64"/>
+    <text class="num" x="10" y="16">#18</text>
+    <text class="title" x="82" y="32" text-anchor="middle">Catch failure</text>
+    <text class="sub" x="82" y="49" text-anchor="middle">全局捕获任何异常</text>
+    <circle cx="82" cy="0" r="8" fill="#4f9cf9"/><text class="pin" x="82" y="0">IN</text>
+    <circle cx="82" cy="64" r="8" fill="#4f9cf9"/><text class="pin" x="82" y="64">OK</text>
+    <circle cx="164" cy="31" r="10" fill="#f87171"/><text class="pin" x="164" y="31">FAIL</text>
+  </g>
+
+  <!-- #19 Delay 15s -->
+  <g transform="translate(61, 304)">
+    <rect class="box" width="164" height="60"/>
+    <text class="num" x="10" y="16">#19</text>
+    <text class="title" x="82" y="31" text-anchor="middle">Delay 15s awake</text>
+    <text class="sub" x="82" y="48" text-anchor="middle">等待 15 秒后自愈重试</text>
+  </g>
+
+  <!-- #2 Time window? (When changed) -->
+  <g transform="translate(284, 234)">
+    <rect class="box-accent" width="192" height="70"/>
+    <text class="num" x="10" y="16">#2</text>
+    <text class="title" x="96" y="33" text-anchor="middle">Time window?</text>
+    <text class="sub" x="96" y="50" text-anchor="middle">00:00 持续 8h (Alarm clock)</text>
+    <circle cx="96" cy="0" r="8" fill="#4f9cf9"/><text class="pin" x="96" y="0">IN</text>
+    <circle cx="192" cy="34" r="10" fill="#34d399"/><text class="pin" x="192" y="34">YES</text>
+    <circle cx="96" cy="70" r="9" fill="#f87171"/><text class="pin" x="96" y="70">NO</text>
+  </g>
+
+  <!-- #20 Time window? (Immediately) -->
+  <g transform="translate(578, 122)">
+    <rect class="box" width="164" height="64"/>
+    <text class="num" x="10" y="16">#20</text>
+    <text class="title" x="82" y="31" text-anchor="middle">Is in time window?</text>
+    <text class="sub" x="82" y="48" text-anchor="middle">实时二次校验 00:00~08:00</text>
+    <circle cx="82" cy="64" r="9" fill="#34d399"/><text class="pin" x="82" y="64">YES</text>
+    <circle cx="0" cy="48" r="9" fill="#f87171"/><text class="pin" x="0" y="48">NO</text>
+  </g>
+
+  <!-- #13 Has notification -->
+  <g transform="translate(578, 208)">
+    <rect class="box" width="164" height="64"/>
+    <text class="num" x="10" y="16">#13</text>
+    <text class="title" x="82" y="31" text-anchor="middle">Notification posted?</text>
+    <text class="sub" x="82" y="48" text-anchor="middle">android · light_atomosphere</text>
+    <circle cx="164" cy="32" r="9" fill="#34d399"/><text class="pin" x="164" y="32">YES</text>
+    <circle cx="82" cy="64" r="9" fill="#f87171"/><text class="pin" x="82" y="64">NO</text>
+  </g>
+
+  <!-- #12 Action notification -->
+  <g transform="translate(768, 208)">
+    <rect class="box" width="110" height="64"/>
+    <text class="num" x="10" y="16">#12</text>
+    <text class="title" x="55" y="31" text-anchor="middle">通知按钮</text>
+    <text class="sub" x="55" y="48" text-anchor="middle">触发原生「关闭」</text>
+  </g>
+
+  <!-- #5 Send broadcast -->
+  <g transform="translate(578, 306)">
+    <rect class="box" width="168" height="60"/>
+    <text class="num" x="10" y="16">#5</text>
+    <text class="title" x="84" y="31" text-anchor="middle">Send broadcast</text>
+    <text class="sub" x="84" y="48" text-anchor="middle">com.vivo.MOOD_60A_CH</text>
+  </g>
+
+  <!-- #11 Is device unlocked -->
+  <g transform="translate(300, 448)">
+    <rect class="box" width="164" height="64"/>
+    <text class="num" x="10" y="16">#11</text>
+    <text class="title" x="82" y="31" text-anchor="middle">Is device unlocked?</text>
+    <text class="sub" x="82" y="48" text-anchor="middle">立即检查是否已解锁</text>
+    <circle cx="82" cy="64" r="9" fill="#34d399"/><text class="pin" x="82" y="64">YES</text>
+    <circle cx="164" cy="32" r="9" fill="#f87171"/><text class="pin" x="164" y="32">NO</text>
+  </g>
+
+  <!-- #6 When device unlocked -->
+  <g transform="translate(520, 448)">
+    <rect class="box" width="172" height="64"/>
+    <text class="num" x="10" y="16">#6</text>
+    <text class="title" x="86" y="31" text-anchor="middle">When unlocked</text>
+    <text class="sub" x="86" y="48" text-anchor="middle">锁屏时静默等待首次解锁</text>
+    <circle cx="84" cy="64" r="9" fill="#34d399"/><text class="pin" x="84" y="64">YES</text>
+  </g>
+
+  <!-- #7 Start app -->
+  <g transform="translate(300, 548)">
+    <rect class="box" width="168" height="64"/>
+    <text class="num" x="10" y="16">#7</text>
+    <text class="title" x="84" y="31" text-anchor="middle">Start app</text>
+    <text class="sub" x="84" y="48" text-anchor="middle">vivoconsole/.MainActivity</text>
+  </g>
+
+  <!-- #8 Delay 450ms -->
+  <g transform="translate(520, 548)">
+    <rect class="box" width="166" height="64"/>
+    <text class="num" x="10" y="16">#8</text>
+    <text class="title" x="83" y="31" text-anchor="middle">Delay 450ms</text>
+    <text class="sub" x="83" y="48" text-anchor="middle">等待控制台前台就绪</text>
+  </g>
+
+  <!-- #4 Set setting -->
+  <g transform="translate(724, 548)">
+    <rect class="box-accent" width="154" height="64"/>
+    <text class="num" x="10" y="16">#4</text>
+    <text class="title" x="77" y="31" text-anchor="middle">Set setting = 1</text>
+    <text class="sub" x="77" y="48" text-anchor="middle">rear_atmosphere_toggle</text>
+  </g>
+
+  <!-- #9 Delay 250ms -->
+  <g transform="translate(724, 646)">
+    <rect class="box" width="154" height="64"/>
+    <text class="num" x="10" y="16">#9</text>
+    <text class="title" x="77" y="31" text-anchor="middle">Delay 250ms</text>
+    <text class="sub" x="77" y="48" text-anchor="middle">等待呼吸灯效点亮</text>
+  </g>
+
+  <!-- #10 Interact Back -->
+  <g transform="translate(442, 646)">
+    <rect class="box" width="176" height="64"/>
+    <text class="num" x="10" y="16">#10</text>
+    <text class="title" x="88" y="31" text-anchor="middle">Interact: Back</text>
+    <text class="sub" x="88" y="48" text-anchor="middle">自动按返回键退回原界面</text>
+  </g>
+</svg>

@@ -14,10 +14,7 @@
       --muted: #9aa3b8;
       --accent: #a855f7;
       --accent-2: #6366f1;
-      --glow: rgba(168, 85, 247, 0.35);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --glow: rgba(168, 85, 247, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -26,120 +23,76 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(680px 340px at 50% -80px, rgba(168, 85, 247, 0.22), transparent 70%),
-        radial-gradient(520px 300px at 85% 15%, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(640px 320px at 50% -80px, rgba(168, 85, 247, 0.2), transparent 70%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 28px 16px 56px;
     }
 
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 740px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: rgba(168, 85, 247, 0.14);
       border: 1px solid rgba(168, 85, 247, 0.35);
       color: #d8b4fe;
       font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      animation: pulse 2.2s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--accent);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 4.5vw, 34px);
-      letter-spacing: -0.02em;
-    }
-
-    .sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
+    h1 { margin: 0 0 8px; font-size: clamp(23px, 4.5vw, 32px); }
+    .sub { margin: 0; color: var(--muted); font-size: 14.5px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
     }
 
     .card-title {
       font-size: 16px;
       font-weight: 600;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
     .chip {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       font-size: 13px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
+    .chip:hover { border-color: rgba(168, 85, 247, 0.55); }
+    .chip.active { background: rgba(168, 85, 247, 0.22); border-color: var(--accent); color: #f3e8ff; }
 
-    .chip:hover {
-      border-color: rgba(168, 85, 247, 0.55);
-      background: rgba(168, 85, 247, 0.12);
-    }
-
-    .chip.active {
-      background: rgba(168, 85, 247, 0.22);
-      border-color: var(--accent);
-      color: #f3e8ff;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
     @media (max-width: 540px) {
       .grid-2 { grid-template-columns: 1fr; }
       .card { padding: 18px; }
@@ -149,20 +102,15 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
 
     .field label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; color: var(--muted); margin-bottom: 8px;
     }
 
-    .field input[type="time"],
-    .field input[type="number"] {
+    .field input[type="time"] {
       width: 100%;
       background: #0f1320;
       color: var(--text);
@@ -175,70 +123,43 @@
       outline: none;
       color-scheme: dark;
     }
-
-    .field input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
-    }
+    .field input:focus { border-color: var(--accent); }
 
     .timeline-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
     }
 
     .timeline-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted); margin-bottom: 9px; flex-wrap: wrap; gap: 6px;
     }
-
     .timeline-head strong { color: var(--text); }
 
     .bar {
-      position: relative;
-      height: 14px;
-      border-radius: 999px;
+      position: relative; height: 13px; border-radius: 999px;
       background: linear-gradient(90deg, #9333ea, #6366f1);
       overflow: hidden;
-      box-shadow: 0 0 18px rgba(147, 51, 234, 0.35);
     }
 
     .bar-off {
-      position: absolute;
-      top: 0;
-      bottom: 0;
+      position: absolute; top: 0; bottom: 0;
       background: #1f2433;
       border-left: 1px solid rgba(255,255,255,0.22);
       border-right: 1px solid rgba(255,255,255,0.22);
     }
 
     .ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--muted); margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
 
-    .speed-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 540px) {
-      .speed-row { grid-template-columns: 1fr; }
-    }
+    .speed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 540px) { .speed-row { grid-template-columns: 1fr; } }
 
     .speed-opt {
       background: var(--card-2);
@@ -248,96 +169,118 @@
       cursor: pointer;
       text-align: left;
       color: var(--text);
-      transition: all 0.16s ease;
     }
-
-    .speed-opt:hover { border-color: rgba(168, 85, 247, 0.45); }
-    .speed-opt.active {
-      border-color: var(--accent);
-      background: rgba(168, 85, 247, 0.14);
-    }
-
+    .speed-opt.active { border-color: var(--accent); background: rgba(168, 85, 247, 0.14); }
     .speed-opt .t { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
     .speed-opt .d { font-size: 12px; color: var(--muted); }
 
     .summary {
       background: rgba(168, 85, 247, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 14px;
-      margin-bottom: 18px;
+      border: 1px solid rgba(168, 85, 247, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
     }
 
-    .summary code {
+    code {
       background: rgba(0, 0, 0, 0.35);
       padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 13px;
+      border-radius: 5px;
+      font-size: 12.5px;
       color: #e9d5ff;
     }
 
     .error-msg {
-      display: none;
-      color: #fca5a5;
+      display: none; color: #fca5a5;
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
+      border-radius: 12px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
     }
 
     .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 20px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
+      width: 100%; border: none; border-radius: 13px;
+      padding: 14px 18px; font-size: 15.5px; font-weight: 600; color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 10px 28px var(--glow);
+      box-shadow: 0 10px 26px var(--glow);
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
     .btn-primary:hover { opacity: 0.94; }
-    .btn-primary:active { transform: scale(0.99); }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .note-small {
-      text-align: center;
-      font-size: 12px;
+    .note-small { text-align: center; font-size: 12px; color: var(--muted); margin-top: 9px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--card-2);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-top: 10px;
-    }
-
-    .steps {
-      margin: 0;
-      padding-left: 20px;
+      padding: 9px 12px;
+      border-radius: 9px;
       font-size: 14px;
-      color: #d6dbea;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .steps li { margin-bottom: 8px; }
+    .tab-btn.active {
+      background: rgba(168, 85, 247, 0.22);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .steps { margin: 0; padding-left: 20px; font-size: 14px; color: #d6dbea; }
+    .steps li { margin-bottom: 9px; }
     .steps strong { color: #fff; }
 
-    .cmd-box {
-      position: relative;
+    .dl-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #f3e8ff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .dl-btn:hover { background: rgba(168, 85, 247, 0.3); }
+
+    .cmd-wrap {
+      margin-top: 8px;
       background: #0a0d16;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cmd-line {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       overflow-x: auto;
-      white-space: pre;
-      margin-top: 10px;
+      white-space: nowrap;
     }
 
     .btn-copy {
+      flex-shrink: 0;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -346,21 +289,32 @@
       font-size: 12px;
       cursor: pointer;
     }
-
     .btn-copy:hover { border-color: var(--accent); }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
+    details {
+      margin-top: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
       font-size: 13px;
-      margin-top: 28px;
+      color: var(--muted);
+    }
+    summary { cursor: pointer; color: var(--text); font-weight: 500; }
+
+    pre {
+      margin: 10px 0 0;
+      background: #0a0d16;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
     }
 
-    footer a {
-      color: #c084fc;
-      text-decoration: none;
-    }
-
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+    footer a { color: #c084fc; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
@@ -369,17 +323,17 @@
     <header>
       <div class="badge"><span class="dot"></span>iQOO 15 Ultra · OriginOS 7 · 免 Root</div>
       <h1>背面氛围灯定时 `.flo` 生成器</h1>
-      <p class="sub">选好每天的关灯和开灯时间，一键生成专属 Automate 流程文件，导入即用、不用手算秒数</p>
+      <p class="sub">选好每天的关灯和开灯时间，直接生成 Automate 流程文件，不用自己进软件算秒数改积木</p>
     </header>
 
     <section class="card">
       <div class="card-title">
-        <span>⏰ 1. 选择开关时间</span>
-        <span style="font-size:12px;color:var(--muted);font-weight:400;">纯本地生成，不上传任何数据</span>
+        <span>1. 选时间</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:400;">纯浏览器本地生成，不联网</span>
       </div>
 
-      <div class="presets" id="presets">
-        <button class="chip active" data-off="00:00" data-on="08:00">00:00 关 → 08:00 开（默认）</button>
+      <div class="presets">
+        <button class="chip active" data-off="00:00" data-on="08:00">00:00 关 → 08:00 开</button>
         <button class="chip" data-off="23:00" data-on="07:00">23:00 关 → 07:00 开</button>
         <button class="chip" data-off="23:30" data-on="08:00">23:30 关 → 08:00 开</button>
         <button class="chip" data-off="01:00" data-on="09:00">01:00 关 → 09:00 开</button>
@@ -387,18 +341,18 @@
 
       <div class="grid-2">
         <div class="field">
-          <label for="offTime"><span>🌙 每天关灯时间</span><span>纯后台黑屏秒灭</span></label>
+          <label for="offTime"><span>关灯时间</span><span>黑屏纯后台灭</span></label>
           <input type="time" id="offTime" value="00:00" />
         </div>
         <div class="field">
-          <label for="onTime"><span>☀️ 每天开灯时间</span><span>醒后首次解锁快闪亮</span></label>
+          <label for="onTime"><span>开灯时间</span><span>解锁后快闪亮</span></label>
           <input type="time" id="onTime" value="08:00" />
         </div>
       </div>
 
       <div class="timeline-box">
         <div class="timeline-head">
-          <span>24 小时亮/灭预览（紫色=亮灯，深灰=熄灯）</span>
+          <span>24 小时预览（紫色亮灯，深灰熄灯）</span>
           <strong id="durText">每天熄灯 8 小时，亮灯 16 小时</strong>
         </div>
         <div class="bar" id="bar"></div>
@@ -407,42 +361,64 @@
         </div>
       </div>
 
-      <div class="card-title" style="margin-top:6px;">
-        <span>⚡ 2. 早晨开灯快闪速度</span>
-      </div>
+      <div class="card-title" style="margin-top:6px;"><span>2. 开灯快闪等待</span></div>
       <div class="speed-row">
-        <button class="speed-opt active" id="speedFast" type="button" data-d1="0.45" data-d2="0.25">
-          <div class="t">极速 0.7 秒（iQOO 15U 推荐）</div>
-          <div class="d">拉起控制台等 450ms → 写开关 → 等 250ms 自动返回</div>
+        <button class="speed-opt active" type="button" data-d1="0.45" data-d2="0.25">
+          <div class="t">0.7 秒（15U 推荐）</div>
+          <div class="d">450ms 打开控制台 + 250ms 自动返回</div>
         </button>
-        <button class="speed-opt" id="speedSafe" type="button" data-d1="0.8" data-d2="0.5">
-          <div class="t">稳妥 1.3 秒（旧机型 / 后台重载）</div>
-          <div class="d">拉起控制台等 800ms → 写开关 → 等 500ms 自动返回</div>
+        <button class="speed-opt" type="button" data-d1="0.8" data-d2="0.5">
+          <div class="t">1.3 秒（求稳 / 旧机型）</div>
+          <div class="d">800ms 打开控制台 + 500ms 自动返回</div>
         </button>
       </div>
 
       <div class="summary" id="summary"></div>
       <div class="error-msg" id="errorMsg"></div>
 
-      <button class="btn-primary" id="downloadBtn" type="button">
-        ⬇️ 生成并下载专属 .flo 流程文件
-      </button>
-      <div class="note-small" id="fileHint">将保存为：RearLight_0000_0800.flo（483 字节，内置异常自愈 + 时间二次校验）</div>
+      <button class="btn-primary" id="downloadBtn" type="button">下载专属 .flo 文件</button>
+      <div class="note-small" id="fileHint">文件名：RearLight_0000_0800.flo</div>
     </section>
 
     <section class="card">
-      <div class="card-title">
-        <span>📱 3. 导入手机后 3 分钟配好</span>
-        <button class="btn-copy" id="copyAdbBtn" type="button">复制 Windows 一键授权命令</button>
+      <div class="card-title"><span>3. 授权和导入（选适合你的方式）</span></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="beginner">新手（Windows 插线双击）</button>
+        <button class="tab-btn" type="button" data-tab="pro">玩机党（Shizuku / 黑阈 / ADB）</button>
       </div>
-      <ol class="steps">
-        <li>安装 <strong>Automate (LlamaLab)</strong>，导入刚才下载的 <code>.flo</code> 文件。</li>
-        <li>进 Automate <code>≡ → Settings</code>：勾选 <strong>Run on system startup</strong>，把 <strong>Timing accuracy workaround</strong> 设为 <strong>Alarm clock</strong>。</li>
-        <li>手机开 USB 调试连电脑，跑一次仓库里的 <code>scripts/grant_permissions.ps1</code>（或直接复制下面命令在终端执行），跑完即可拔线关调试。</li>
-        <li>在 OriginOS 里给 Automate 开 <strong>自启动 / 悬浮窗 / 锁屏显示 / 后台弹出界面</strong>、电池设 <strong>允许后台高耗电</strong>，并在 <strong>多任务卡片加锁（🔒）</strong> 防一键清理。</li>
-        <li>点进流程确认 Privileges 全勾，点 <strong>START</strong> 变成 <code>STOP (1)</code> 即完工！</li>
-      </ol>
-      <div class="cmd-box" id="adbCmd">adb shell pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
+
+      <div class="tab-panel active" id="tab-beginner">
+        <ol class="steps">
+          <li>手机装好 <strong>Automate (LlamaLab)</strong>，把上面下的 <code>.flo</code> 传到手机并导入。</li>
+          <li>打开 Automate 左上角 <code>≡ → Settings</code>：勾上 <strong>Run on system startup</strong>，把 <strong>Timing accuracy workaround</strong> 改成 <strong>Alarm clock</strong>。</li>
+          <li>手机进「设置 → 关于手机 → 版本信息」连点 7 次「软件版本号」，再去「系统管理 → 开发者选项」打开 <strong>USB 调试</strong>，插线连电脑点允许。</li>
+          <li>
+            下载下面这个脚本，直接双击运行（没装 ADB 会自动从谷歌官方下，跑完拔线关 USB 调试就行）：<br />
+            <a class="dl-btn" href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler/releases/latest/download/grant_permissions_win.bat">下载 grant_permissions_win.bat（双击运行）</a>
+          </li>
+          <li>在手机里给 Automate 开 <strong>自启动、悬浮窗、锁屏显示、后台弹出界面</strong>，电量设 <strong>允许后台高耗电</strong>，并在 <strong>多任务界面加锁（🔒）</strong> 防一键清理。</li>
+          <li>回到 Automate 点进流程，确认 Privileges 全勾，点 <strong>START</strong> 变成 <code>STOP (1)</code> 就行了。</li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-pro">
+        <ol class="steps">
+          <li>装好 <strong>Automate</strong> 导入 <code>.flo</code>，设置里勾 <code>Run on system startup</code>，<code>Timing accuracy workaround</code> 选 <code>Alarm clock</code>。</li>
+          <li>
+            其实只有改系统隐藏设置这一条权限手机界面没法点，用 <strong>黑阈 / Shizuku / 无线调试</strong> 跑这一行就够了：
+            <div class="cmd-wrap">
+              <div class="cmd-line" id="oneLineCmd">pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS</div>
+              <button class="btn-copy" id="copyOneBtn" type="button">复制</button>
+            </div>
+          </li>
+          <li>其余权限（无障碍、悬浮窗、通知使用权、忽略电池优化）直接在 Automate 流程页下方 <strong>Privileges</strong> 逐个点勾跳系统设置开即可。</li>
+          <li>OriginOS 权限管理里开 <strong>自启动 / 悬浮窗 / 锁屏显示 / 后台弹出</strong>，后台耗电设 <strong>允许后台高耗电</strong>，多任务卡片 <strong>加锁（🔒）</strong>，最后点 <strong>START</strong>。</li>
+        </ol>
+
+        <details>
+          <summary>展开完整 ADB 命令（如果你习惯一次全敲完，含通知监听 &amp; 电池白名单）</summary>
+          <pre id="fullAdb">adb shell pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
 adb shell appops set com.llamalab.automate SYSTEM_ALERT_WINDOW allow
 adb shell appops set com.llamalab.automate SCHEDULE_EXACT_ALARM allow
 adb shell appops set com.llamalab.automate RUN_ANY_IN_BACKGROUND allow
@@ -450,29 +426,29 @@ adb shell appops set com.llamalab.automate WAKE_LOCK allow
 adb shell dumpsys deviceidle whitelist +com.llamalab.automate
 adb shell cmd notification allow_listener com.llamalab.automate/com.llamalab.automate.AutomateNotificationListenerService
 adb shell cmd notification allow_listener com.llamalab.automate/com.llamalab.automate.AutomateNotificationListenerServiceKitKat
-adb shell cmd notification allow_dnd com.llamalab.automate</div>
+adb shell cmd notification allow_dnd com.llamalab.automate</pre>
+        </details>
+      </div>
     </section>
 
     <footer>
-      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler" target="_blank" rel="noopener">GitHub 仓库主页 &amp; 完整流程图审查</a>
+      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler" target="_blank" rel="noopener">GitHub 仓库 &amp; 流程图截图</a>
       &nbsp;·&nbsp;
-      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler/releases/latest" target="_blank" rel="noopener">Releases 附件下载</a>
+      <a href="https://github.com/Santosjorgenson/iqoo15u-rear-light-scheduler/releases/latest" target="_blank" rel="noopener">Releases 下载页</a>
     </footer>
   </div>
 
   <script>
-    // Original verified 483-byte RearLight_00_08.flo binary (13 blocks, Failure catch + Time guard)
     const BASE_FLO_B64 =
       "TEFGbABzKA/gEAIAAN4TJAlA4hEEDxQAtBAWBCbSDw4QMqwQEBxe3hEIBkKsEBIAWpoTFA8IBQUgAMoBQXAAABAAAAAAAAAAAAAAACACANABP9AAAAAAAADKAT/wAAAAAAAA1AEudml2b19yZWFyX2F0bW9zcGhlcmVfbGlnaHRfZWZmZWN0X3RvZ2dsZV9zdGF0ZdQBATEXANABP9zMzMzMzM3UARRjb20udml2by52aXZvY29uc29sZdQBIWNvbS52aXZvLnZpdm9jb25zb2xlLk1haW5BY3Rpdml0eQAAAAAAAAAAtBAMFiYJJwATIATQAT/wAAAAAAAAAADQAQAAAAAAAAAA0AFA3CAAAAAAAAAAAACsECYJTAMXANABQC4AAAAAAAAAAAAAAAAAAAAABQ3+DwoQGgUAANQBFGNvbS52aXZvLk1PT0RfNjBBX0NI0AFA6keAAAAAAAAAAAAnCQsPEQfOEhgiDjXMAQNuaWTKAUGwAAABAAAAANASGhYCOzUT1AEHYW5kcm9pZNQBGWxpZ2h0X2F0b21vc3BoZXJlX2NoYW5uZWwAAAAAAAAAAAAAAAAAAAAAPQADMeIRKAU0QQcTAAAA0AEAAAAAAAAAANABQNwgAAAAAAAAAAAA";
 
-    // Verified big-endian IEEE-754 float64 offsets (each preceded by tag 0xD0 0x01)
     const OFFSETS = {
-      delay2: 0x0051, // Block #9: delay after toggle=1 before Interact Back (default 0.25s)
-      delay1: 0x009C, // Block #8: delay after starting vivoConsole (default 0.45s)
-      tw1Tod: 0x0100, // Block #2: Time window? Time of day (seconds from 00:00)
-      tw1Dur: 0x010A, // Block #2: Time window? Duration (seconds)
-      tw2Tod: 0x01CD, // Block #20: Is in time window? Time of day (seconds from 00:00)
-      tw2Dur: 0x01D7  // Block #20: Is in time window? Duration (seconds)
+      delay2: 0x0051,
+      delay1: 0x009C,
+      tw1Tod: 0x0100,
+      tw1Dur: 0x010A,
+      tw2Tod: 0x01CD,
+      tw2Dur: 0x01D7
     };
 
     let delay1 = 0.45;
@@ -488,6 +464,7 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
     const downloadBtn = document.getElementById("downloadBtn");
     const presetButtons = Array.from(document.querySelectorAll(".chip"));
     const speedButtons = Array.from(document.querySelectorAll(".speed-opt"));
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
 
     function parseHHMM(str) {
       const [h, m] = (str || "00:00").split(":").map(Number);
@@ -502,19 +479,14 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
       return `${m} 分钟`;
     }
 
-    function base64ToBytes(b64) {
-      const bin = atob(b64);
-      const out = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
-    }
-
     function buildFloBytes(todSec, durSec, d1, d2) {
-      const bytes = base64ToBytes(BASE_FLO_B64);
+      const bin = atob(BASE_FLO_B64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       const view = new DataView(bytes.buffer);
       for (const off of Object.values(OFFSETS)) {
         if (bytes[off - 2] !== 0xD0 || bytes[off - 1] !== 0x01) {
-          throw new Error("模板字节校验失败，请刷新页面重试。");
+          throw new Error("模板校验失败");
         }
       }
       view.setFloat64(OFFSETS.tw1Tod, todSec, false);
@@ -530,7 +502,6 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
       barEl.innerHTML = "";
       const startPct = (offSec / 86400) * 100;
       const lenPct = (durSec / 86400) * 100;
-
       const addSeg = (left, width) => {
         const div = document.createElement("div");
         div.className = "bar-off";
@@ -538,7 +509,6 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
         div.style.width = width + "%";
         barEl.appendChild(div);
       };
-
       if (startPct + lenPct <= 100) {
         addSeg(startPct, lenPct);
       } else {
@@ -559,7 +529,7 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
       });
 
       if (durSec === 0) {
-        errorEl.textContent = "关灯时间和开灯时间不能完全相同，请至少间隔 1 分钟。";
+        errorEl.textContent = "关灯和开灯时间不能一样。";
         errorEl.style.display = "block";
         downloadBtn.disabled = true;
         return;
@@ -568,37 +538,39 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
       errorEl.style.display = "none";
       downloadBtn.disabled = false;
 
-      const onDurSec = 86400 - durSec;
-      durTextEl.textContent = `每天熄灯 ${fmtDur(durSec)}，亮灯 ${fmtDur(onDurSec)}`;
+      durTextEl.textContent = `每天熄灯 ${fmtDur(durSec)}，亮灯 ${fmtDur(86400 - durSec)}`;
       renderBar(offSec, durSec);
 
       const totalFlash = (delay1 + delay2).toFixed(2).replace(/0$/, "");
       summaryEl.innerHTML =
-        `将在每天 <code>${offStr}</code> 纯后台黑屏灭灯（持续 <code>${fmtDur(durSec)}</code>），` +
-        `在每天 <code>${onStr}</code>（或醒后首次解锁）快闪 <code>${totalFlash}s</code> 控制台点亮物理灯与呼吸跑马灯。<br>` +
-        `<span style="color:var(--muted);font-size:12.5px;">写入参数：Time of day = ${offSec}s · Duration = ${durSec}s · Delay = ${Math.round(delay1*1000)}ms + ${Math.round(delay2*1000)}ms</span>`;
+        `每天 <code>${offStr}</code> 纯后台灭灯（持续 <code>${fmtDur(durSec)}</code>），` +
+        `<code>${onStr}</code> 或醒后首次解锁快闪 <code>${totalFlash}s</code> 亮灯。<br>` +
+        `<span style="color:var(--muted);font-size:12px;">写入参数：Time of day = ${offSec}s / Duration = ${durSec}s / Delay = ${Math.round(delay1*1000)}ms + ${Math.round(delay2*1000)}ms</span>`;
 
       const fname = `RearLight_${offStr.replace(":", "")}_${onStr.replace(":", "")}.flo`;
-      fileHintEl.textContent = `将保存为：${fname}（483 字节，内置 Failure catch 自愈 + 实时时间二次校验）`;
+      fileHintEl.textContent = `文件名：${fname}（483 字节）`;
     }
 
-    presetButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        offInput.value = btn.dataset.off;
-        onInput.value = btn.dataset.on;
-        updateUI();
-      });
-    });
+    presetButtons.forEach(btn => btn.addEventListener("click", () => {
+      offInput.value = btn.dataset.off;
+      onInput.value = btn.dataset.on;
+      updateUI();
+    }));
 
-    speedButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        speedButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        delay1 = parseFloat(btn.dataset.d1);
-        delay2 = parseFloat(btn.dataset.d2);
-        updateUI();
-      });
-    });
+    speedButtons.forEach(btn => btn.addEventListener("click", () => {
+      speedButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      delay1 = parseFloat(btn.dataset.d1);
+      delay2 = parseFloat(btn.dataset.d2);
+      updateUI();
+    }));
+
+    tabButtons.forEach(btn => btn.addEventListener("click", () => {
+      tabButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    }));
 
     offInput.addEventListener("input", updateUI);
     onInput.addEventListener("input", updateUI);
@@ -623,14 +595,14 @@ adb shell cmd notification allow_dnd com.llamalab.automate</div>
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
-    document.getElementById("copyAdbBtn").addEventListener("click", async (e) => {
-      const text = document.getElementById("adbCmd").textContent;
+    document.getElementById("copyOneBtn").addEventListener("click", async (e) => {
+      const text = document.getElementById("oneLineCmd").textContent;
       try {
         await navigator.clipboard.writeText(text);
-        e.target.textContent = "已复制 ✓";
-        setTimeout(() => { e.target.textContent = "复制 Windows 一键授权命令"; }, 1800);
+        e.target.textContent = "已复制";
+        setTimeout(() => { e.target.textContent = "复制"; }, 1500);
       } catch {
-        e.target.textContent = "请手动选中复制";
+        e.target.textContent = "请手动复制";
       }
     });
 
