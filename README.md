@@ -58,6 +58,12 @@ pm grant com.llamalab.automate android.permission.WRITE_SECURE_SETTINGS
 
 ---
 
+## Automate 被系统清理后的恢复
+
+如果 OriginOS 清理了 Automate，可以另外安装[背灯调度恢复工具](watchdog/README.md)。它在默认开关灯时间前两分钟检查并恢复 Automate。该页面包含 [APK 下载](watchdog/README.md#下载和安装)、源码和授权步骤。
+
+---
+
 ## 流程图（15 块明文）
 
 `.flo` 是二进制文件，这里直接放出完整 15 块结构图与逐块说明，无联网、无隐藏操作，可以自己核对：
